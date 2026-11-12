@@ -1,0 +1,10 @@
+### create new user
+Post http://localhost:3000/users/signup
+Content-Type: application/json
+
+{
+"firstName":"amir",
+"lastName":"torabi",
+"email":"amir@gmail.com",
+"password":"Aa123456@"
+}
