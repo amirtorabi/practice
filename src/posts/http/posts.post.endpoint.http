@@ -1,0 +1,13 @@
+### create new post
+Post http://localhost:3000/posts
+Content-Type: application/json
+
+{
+    "title":"test post titile",
+    "postType":"post",
+    "slug":"my-slug-test",
+    "status":"published",
+    "content":"test content",
+    "tags":[],
+    "metaOptions":[{"lkj":3}]
+}

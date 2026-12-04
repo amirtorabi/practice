@@ -1,0 +1,8 @@
+### update a post
+PATCH http://localhost:3000/posts
+Content-Type: application/json
+
+{
+    "id":1,
+    "postType":"post"
+}
