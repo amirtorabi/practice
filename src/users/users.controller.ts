@@ -23,9 +23,8 @@ export class UsersController {
 
     private readonly userService: UsersService,
   ) {}
-
+  /** create new user */
   @Post('signup')
-  // @ApiBody({ description: 'crate user dto' })
   createUser(@Body() createUserDto: CreateUserDto) {
     return this.userService.createUser(createUserDto);
   }
