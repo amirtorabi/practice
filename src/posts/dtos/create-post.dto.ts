@@ -13,9 +13,9 @@ import {
 } from 'class-validator';
 import { PostStatus } from '../enums/post-status.enum';
 import { PostType } from '../enums/post-type.enum';
-import { CreatePostMetaOptoinsDto } from './create-post-meta-options.dto';
 import { Type } from 'class-transformer';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { CreateMetaOptionDto } from '../../meta-options/dtos/create-meta-option.dto';
 
 export class CreatePostDto {
   @ApiProperty()
@@ -84,24 +84,33 @@ export class CreatePostDto {
   @MinLength(3, { each: true })
   tags?: string[];
 
+  // @ApiPropertyOptional({
+  //   type: 'array',
+  //   required: false,
+  //   items: {
+  //     type: 'object',
+  //     properties: {
+  //       key: {
+  //         type: 'string',
+  //       },
+  //       value: {
+  //         type: 'string',
+  //       },
+  //     },
+  //   },
+  // })
+  // @IsOptional()
+  // @IsArray()
+  // @ValidateNested({ each: true })
+  // @Type(() => CreatePostMetaOptoinsDto)
+  // metaOptions?: CreatePostMetaOptoinsDto[];
+
   @ApiPropertyOptional({
-    type: 'array',
-    required: false,
-    items: {
-      type: 'object',
-      properties: {
-        key: {
-          type: 'string',
-        },
-        value: {
-          type: 'string',
-        },
-      },
-    },
+    type: CreateMetaOptionDto,
+    nullable: true,
   })
   @IsOptional()
-  @IsArray()
-  @ValidateNested({ each: true })
-  @Type(() => CreatePostMetaOptoinsDto)
-  metaOptions?: CreatePostMetaOptoinsDto[];
+  @ValidateNested()
+  @Type(() => CreateMetaOptionDto)
+  metaOptions?: CreateMetaOptionDto | null;
 }

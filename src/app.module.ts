@@ -7,6 +7,9 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { AuthModule } from './auth/auth.module';
 import { User } from './users/user.entity';
 import { PostsModule } from './posts/posts.module';
+import { TagsModule } from './tags/tags.module';
+import { MetaOptionsModule } from './meta-options/meta-options.module';
+import { MetaOptionsController } from './meta-options/meta-options.controller';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -20,7 +23,8 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
         host: 'localhost',
         port: 5432,
         database: 'practice',
-        entities: [User],
+        // entities: [User],
+        autoLoadEntities: true,
         username: 'postgres',
         password: '123',
         synchronize: true,
@@ -37,6 +41,8 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     UsersModule,
     AuthModule,
     PostsModule,
+    TagsModule,
+    MetaOptionsModule,
   ],
   controllers: [AppController],
   providers: [AppService],

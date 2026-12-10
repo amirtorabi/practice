@@ -1,21 +1,47 @@
-import { Body, Controller, Patch, Post } from '@nestjs/common';
+import { Body, Controller, Get, Param, Patch, Post } from '@nestjs/common';
 import { CreatePostDto } from './dtos/create-post.dto';
 import { PatchPostDto } from './dtos/patch-post.dto';
 import { ApiOperation, ApiResponse } from '@nestjs/swagger';
+import { PostsService } from './providers/posts.service';
 
 @Controller('posts')
 export class PostsController {
-  @Post()
-  createPost(@Body() body: CreatePostDto) {
-    console.log(body);
+  constructor(
+    /*
+     *  Injecting Posts Service
+     */
+    private readonly postsService: PostsService,
+  ) {}
+
+  /*
+   * GET localhost:3000/posts/:userId
+   */
+  @Get('/:userId?')
+  public getPosts(@Param('userId') userId: string) {
+    return this.postsService.findAll(userId);
   }
 
   @ApiOperation({
-    summary: 'update a post',
+    summary: 'Creates a new blog post',
   })
-  @ApiResponse({ status: 200, description: 'get 200 if update was success' })
+  @ApiResponse({
+    status: 201,
+    description: 'You get a 201 response if your post is created successfully',
+  })
+  @Post()
+  public createPost(@Body() createPostDto: CreatePostDto) {
+    return this.postsService.create(createPostDto);
+  }
+
+  @ApiOperation({
+    summary: 'Updates an existing blog post',
+  })
+  @ApiResponse({
+    status: 200,
+    description: 'A 200 response if the post is updated successfully',
+  })
   @Patch()
-  updatePost(@Body() pathPostDto: PatchPostDto) {
-    console.log(pathPostDto);
+  public updatePost(@Body() patchPostsDto: PatchPostDto) {
+    console.log(patchPostsDto);
   }
 }
