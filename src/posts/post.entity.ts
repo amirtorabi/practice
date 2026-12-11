@@ -71,13 +71,11 @@ export class Post {
   })
   publishOn?: Date;
 
-  // FIXME join column
-  @OneToOne(() => MetaOption)
+  @OneToOne(() => MetaOption, (metaOptions) => metaOptions.post, {
+    cascade: true,
+    eager: true,
+  })
   metaOptions?: MetaOption;
 
-  // @Column({
-  //   type: 'array',
-  // })
-  // @OneToMany(() => Tag, (tag) => tag.post, { cascade: true })
   tags?: Tag[];
 }

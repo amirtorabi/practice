@@ -8,11 +8,15 @@ import { MetaOption } from '../../meta-options/meta-option.entity';
 @Injectable()
 export class PostsService {
   constructor(
-    /**Inject  Post Repository */
+    /**
+     * Inject  Post Repository
+     */
     @InjectRepository(Post)
     private postsRepository: Repository<Post>,
+
     /** Inject metaOptionsRepository */
-    private readonly metaOptionsRepository: Repository<MetaOption>,
+    @InjectRepository(MetaOption)
+    private metaOptionsRepository: Repository<MetaOption>,
   ) {}
 
   async findAll(userId: string) {
@@ -20,16 +24,21 @@ export class PostsService {
   }
 
   async create(createPostDto: CreatePostDto) {
+    const { tags, metaOptions, ...postData } = createPostDto;
+
     // Create the metaOptions first if they exist
-    let metaOption = createPostDto.metaOptions
-      ? this.metaOptionsRepository.create(createPostDto.metaOptions)
-      : null;
+    const metaOption = metaOptions
+      ? await this.metaOptionsRepository.save(
+          this.metaOptionsRepository.create(metaOptions),
+        )
+      : undefined;
 
-    if (metaOption) {
-      await this.metaOptionsRepository.save(metaOption);
-    }
+    const post = this.postsRepository.create({
+      ...postData,
+      metaOptions: metaOption,
+      tags: tags?.map((name) => ({ name })),
+    });
 
-    //FIXME WE HAVE PROBLEM HERE...
-    // let post = this.postsRepository.create({ ...createPostDto });
+    return await this.postsRepository.save(post);
   }
 }

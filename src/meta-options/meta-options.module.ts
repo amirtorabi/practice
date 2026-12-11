@@ -6,6 +6,7 @@ import { MetaOptionsController } from './meta-options.controller';
 
 @Module({
   imports: [TypeOrmModule.forFeature([MetaOption])],
+  exports: [MetaOptionsService],
   controllers: [MetaOptionsController],
   providers: [MetaOptionsService],
 })
